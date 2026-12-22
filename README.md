@@ -1,14 +1,28 @@
-# ⚡ MedoVPN Direct
+# MedoVPN Direct
 
-> **A fast, single-hop censorship circumvention solution with decoy website capabilities**
+> Experimental single-hop relay client with decoy website capabilities.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux-green.svg)]()
-[![Status](https://img.shields.io/badge/Status-Production-brightgreen.svg)]()
+[![Status](https://img.shields.io/badge/Status-Experimental-orange.svg)]()
 
 ## 📋 Overview
 
-**MedoVPN Direct** is a streamlined anti-censorship tool that provides **fast, direct access** through a single Cloudflare Worker relay. Unlike the Bridge version, it eliminates the Google Apps Script layer for **lower latency** and **higher throughput**, making it ideal for bandwidth-intensive applications like video streaming.
+**MedoVPN Direct** is an experimental client that routes through a single
+Cloudflare Worker relay. Compared with MedoVPN-Bridge, it removes the Google
+Apps Script layer. That is an architectural difference, not evidence that
+Direct is always faster or has higher throughput.
+
+## Status and evidence
+
+- **Works today:** the repository contains a local client and Worker relay; see
+  the setup instructions below.
+- **Experimental:** end-to-end reliability, streaming behavior, and performance
+  depend on the Worker deployment and network.
+- **Planned:** no public roadmap or delivery date is currently published.
+- **Measurements:** the latency and throughput numbers elsewhere in this
+  README are legacy estimates, not reproducible benchmark results. No test
+  dataset, measurement method, or dated comparison accompanies them.
 
 ### Why Direct Mode?
 
@@ -18,9 +32,13 @@ In many scenarios, a single well-configured relay is sufficient and provides bet
 Browser → Local Client → Cloudflare Worker → Target Website
 ```
 
-This architecture provides:
-- ⚡ **Lower Latency** - One less hop means faster responses (100-300ms typical)
-- 🎥 **Better for Streaming** - Higher throughput for video and large files
+This architecture removes one relay layer. Actual latency and throughput vary
+with deployment and network conditions; the repository does not publish a
+reproducible comparison benchmark.
+
+The project aims to support:
+- ⚡ A simpler single-relay path; performance is not guaranteed.
+- 🎥 Streaming and large-file requests, subject to deployment and network limits.
 - 🔒 **Built-in Decoy** - Worker serves a fake Persian blog to evade detection
 - 💰 **Cost Effective** - Only uses Cloudflare's generous free tier
 
@@ -359,16 +377,19 @@ A: Yes, but enable connection rotation to avoid long-lived connection fingerprin
 
 **Q: Direct vs Bridge - which is better?**  
 A: 
-- **Direct**: Faster (100-300ms), better for streaming, simpler setup
-- **Bridge**: More secure (two hops), harder to block, better for high-censorship
+- **Direct**: One relay component and simpler setup; performance and availability
+  depend on the deployment and network.
+- **Bridge**: Uses additional relay components. The extra layer is not a
+  guarantee of security, reachability, or better censorship resistance.
 
 **Q: How does this compare to commercial VPNs?**  
 A:
 - **Pros**: Free, you control the infrastructure, harder to block
 - **Cons**: Lower throughput, requires technical setup, less anonymity
 
-**Q: Why not just use Tor?**  
-A: Tor is blocked in many countries and very slow. MedoVPN Direct is faster and uses trusted CDN infrastructure.
+**Q: How does performance compare with Tor or other tools?**
+A: This repository does not publish a reproducible comparative benchmark, so it
+does not claim that MedoVPN Direct is faster.
 
 ---
 
@@ -602,26 +623,17 @@ Cloudflare Free tier limits:
 
 ---
 
-## 📊 Performance Benchmarks
+## 📊 Performance and configured limits
 
-### Typical Performance Metrics
-| Metric | Value | Notes |
-|--------|-------|-------|
-| Latency (avg) | 100-300ms | Depends on Cloudflare edge location |
-| Throughput | 50-100 Mbps | Limited by base64 encoding overhead |
-| Max request size | 10 MB | Client-side limit |
-| Max response size | 24 MB | Worker-side limit (before encoding) |
-| Concurrent connections | 10-50 | Configurable in GUI |
+The README previously listed latency and throughput ranges as typical
+performance and compared them with Bridge. Those figures are estimates only;
+there is no reproducible benchmark methodology or dated dataset, so they are
+not reported as measured results here. Measure on the target deployment and
+network before making a comparison.
 
-### Comparison with Bridge Mode
-
-| Feature | Direct | Bridge |
-|---------|--------|--------|
-| Latency | ⚡ 100-300ms | 🐢 300-800ms |
-| Video streaming | ✅ Excellent | ⚠️ Limited |
-| Setup complexity | ⭐ Simple | ⭐⭐ Moderate |
-| Detection resistance | ⭐⭐ Good | ⭐⭐⭐ Excellent |
-| Daily quota | 100K requests | 20K (GAS limit) |
+Request-size and concurrency values documented elsewhere are configuration or
+implementation limits, not performance benchmarks. Confirm them against the
+current client and Worker source before relying on them.
 
 ---
 
